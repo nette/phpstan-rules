@@ -10,6 +10,9 @@ parameters:
 
 	ignoreErrors:
 		-
+			identifiers: [phpstanApi.instanceofAssumption]
+			path: src/Database/ActiveRowEnumReturnTypeExtension.php
+		-
 			identifiers: [phpstanApi.method]
 			path: src/Php/RemoveFailingReturnTypeExtension.php
 		-

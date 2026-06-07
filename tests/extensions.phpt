@@ -2,6 +2,7 @@
 
 require __DIR__ . '/bootstrap.php';
 
+use Composer\InstalledVersions;
 use Nette\PHPStan\Tester\TypeAssert;
 
 // Php
@@ -24,6 +25,21 @@ TypeAssert::assertTypes(__DIR__ . '/Assets/registry-get-asset-return-type.php', 
 
 // ComponentModel
 TypeAssert::assertTypes(__DIR__ . '/ComponentModel/get-component-return-type.php');
+
+// Database
+TypeAssert::assertTypes(__DIR__ . '/Database/explorer-table-return-type.php', [__DIR__ . '/Database/database-row-mapping.neon']);
+TypeAssert::assertTypes(__DIR__ . '/Database/active-row-related-return-type.php', [__DIR__ . '/Database/database-row-mapping.neon']);
+TypeAssert::assertTypes(__DIR__ . '/Database/active-row-ref-return-type.php', [__DIR__ . '/Database/database-row-mapping.neon']);
+TypeAssert::assertTypes(__DIR__ . '/Database/active-row-ref-raw-columns.php', [__DIR__ . '/Database/database-row-mapping-raw.neon']);
+TypeAssert::assertTypes(__DIR__ . '/Database/selection-insert-return-type.php', [__DIR__ . '/Database/database-row-mapping.neon']);
+if (version_compare((string) InstalledVersions::getVersion('nette/database'), '3.3', '>=')) { // 3.2 declares another type and has no enum()
+	TypeAssert::assertTypes(__DIR__ . '/Database/selection-insert-declared-type.php', [__DIR__ . '/Database/database-row-mapping.neon']);
+	TypeAssert::assertTypes(__DIR__ . '/Database/active-row-enum-return-type.php', [__DIR__ . '/Database/property-hooks.neon']);
+	TypeAssert::assertErrors(__DIR__ . '/Database/active-row-enum-return-type.php', [
+		'method.nonObject on line 52',
+		'return.type on line 53',
+	], [__DIR__ . '/Database/property-hooks.neon']);
+}
 
 // DI
 TypeAssert::assertNoErrors(__DIR__ . '/DI/inject-property.php');

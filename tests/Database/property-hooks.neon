@@ -1,0 +1,5 @@
+includes:
+	- ../../extension-nette.neon
+
+parameters:
+	phpVersion: 80400
