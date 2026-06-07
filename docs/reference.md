@@ -201,6 +201,31 @@ A shipped feature, not test-only.
   `tryGetAsset()` → specific asset class; parses the qualified reference; `tryGetAsset()` adds
   `|null`. String refs only.
 
+### Database family (`TableRowTypeResolver` shared service)
+
+`TableRowTypeResolver` mirrors `Nette\Database\DefaultEntityMapping` (nette/database 3.3) and
+takes the same options under the parameter `nette.database.mapping`, so the `database: mapping:`
+section of the application config can be copied over as is:
+- `tables` - table → class map (single `*` wildcard, bare `*` catch-all, a plain string is the
+  catch-all shorthand; class-name `*` → PascalCase of the capture without a schema prefix; exact
+  keys beat wildcards, wildcards in declaration order; existence via `ReflectionProvider`);
+- `camelCase`, `except` - column → property translation, used only by `ref()`.
+
+The extensions:
+- `ExplorerTableReturnTypeExtension` - `Explorer::table()` → `Selection<EntityRow>`.
+- `ActiveRowRelatedReturnTypeExtension` - `ActiveRow::related()` → `GroupedSelection<EntityRow>`
+  (handles `table.column`).
+- `ActiveRowRefReturnTypeExtension` - `ActiveRow::ref()` → `?EntityRow`; non-nullable `EntityRow`
+  when the `throughColumn` maps to a non-nullable property of the calling row class. The key is
+  the table name as is (`ref()` has no `table.column` form; a dot means a schema).
+- `SelectionInsertReturnTypeExtension` - `Selection::insert()` declared as `T|null` for a single
+  row → the concrete `EntityRow`, but only when the argument is a string-keyed array **and** `T`
+  is a strict subtype of `ActiveRow`. Bare `ActiveRow` keeps `ActiveRow|null`.
+
+The key of `ref()` without `throughColumn` and of `related()` without a column is resolved at
+runtime by the conventions, which may pick a different table; the extensions take the key as the
+table name.
+
 ### InjectPropertyExtension
 
 `ReadWritePropertiesExtension`. Treats `#[Nette\DI\Attributes\Inject]` properties as

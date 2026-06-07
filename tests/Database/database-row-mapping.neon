@@ -1,0 +1,13 @@
+includes:
+	- ../../extension-nette.neon
+
+parameters:
+	nette:
+		database:
+			mapping:
+				tables:
+					custom_table: CustomEntity
+					*: *Row
+				camelCase: true
+				except:
+					address2: address_2

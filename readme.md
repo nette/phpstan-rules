@@ -43,6 +43,19 @@ includes:
 
 **Precise return types** — narrows return types of `Strings::match()`, `matchAll()`, `split()`, `Helpers::falseToNull()`, `Expect::array()`, `Expect::type()`, `Arrays::invoke()`, and `Arrays::invokeMethod()` based on the arguments you pass. For `Expect::type()` with a constant expression you get the element it actually builds, so `Expect::type('int')` is a `NumberType` and its `min()`/`max()` are known to exist. For `Strings::match()` and `matchAll()` with a constant pattern, the exact array shape is derived from the regular expression — e.g. `Strings::match($s, '#(\d+)-(\w+)#')` returns `array{string, string, string}|null` with one element per capture group (named groups included). The same shape is inferred for the `$matches` argument of a `Strings::replace()` callback. Also narrows `Container::getComponent()` and `$container['...']` to match the corresponding `createComponent*()` factory return type. For forms, `$form['name']` returns the specific control type (e.g. `TextInput`, `SelectBox`) based on the `addText()`, `addSelect()`, etc. call in the same function.
 
+**Database row mapping** — narrows return types of `Explorer::table()`, `ActiveRow::related()`, `ActiveRow::ref()`, and `Selection::insert()` based on the entity mapping of Nette Database 3.3. For example, `$explorer->table('booking')` returns `Selection<BookingRow>` instead of `Selection<ActiveRow>`, a single-row `$bookings->insert([...])` returns `BookingRow` instead of `BookingRow|null`, and `$order->ref('event', 'event_id')` is non-nullable when the `eventId` property of the row class is. Copy the `mapping` section of your `database` configuration:
+
+```neon
+parameters:
+    nette:
+        database:
+            mapping:
+                tables:
+                    special_table: App\Entity\SpecialRow  # exact names beat wildcards
+                    *: App\Entity\*Row                    # * = PascalCase table name
+                camelCase: true
+```
+
 **Asset type narrowing** — narrows return types of `Registry::getMapper()` to the specific mapper class, and `Registry::getAsset()` / `tryGetAsset()` to the specific asset type (e.g. `ImageAsset`, `ScriptAsset`) based on file extension. Also narrows `FilesystemMapper::getAsset()` and `ViteMapper::getAsset()` directly. Configure via:
 
 ```neon
