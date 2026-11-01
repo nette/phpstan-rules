@@ -298,3 +298,12 @@ function testKeysOfChangeableValue(ArrayObject $object, object $shape): void
 	Assert::hasNotKey('foo', $shape->items);
 	assertType('array<string, int>', $shape->items);
 }
+
+
+function testFailTerminates(?int $val): void
+{
+	if ($val === null) {
+		Assert::fail('must not be null');
+	}
+	assertType('int', $val);
+}

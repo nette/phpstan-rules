@@ -189,6 +189,13 @@ the content of a property or a call result even after the object changes, so a s
 be reported as always false and `hasNotKey()` after `hasKey()` would give `*NEVER*`. A shipped
 feature, not test-only.
 
+### Assert::fail() as early-terminating (earlyTerminatingMethodCalls, not a PHP extension)
+
+`Tester\Assert::fail()` is listed in `earlyTerminatingMethodCalls`, so code after it is
+unreachable and narrowing holds (`if ($x === null) Assert::fail(...)` leaves `$x` non-null). It
+can't be native `never`: an `Assert::$onFailure` handler may swallow the failure and continue.
+Consistent with the type-narrowing assertions, which assume the same.
+
 ### Assets family (`MapperTypeResolver` shared service)
 
 `MapperTypeResolver` resolves mapper IDs → mapper class types from a `mapping` config
