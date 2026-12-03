@@ -74,7 +74,13 @@ function testNativePropertyWins(NativeAsset $asset): void
 
 function testNarrowingWins(Asset $asset): void
 {
-	if ($asset->file !== null) {
+	if (is_string($asset->file)) {
 		assertType('string', $asset->file);
+	}
+
+	// PHPStan 2.3 narrows by removal from the property reflection, which the interface lacks,
+	// see https://github.com/phpstan/phpstan/issues/15931
+	if ($asset->file !== null) {
+		assertType('*ERROR*', $asset->file);
 	}
 }
