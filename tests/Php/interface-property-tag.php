@@ -74,7 +74,7 @@ function testNativePropertyWins(NativeAsset $asset): void
 
 function testNarrowingWins(Asset $asset): void
 {
-	if ($asset->file !== null) {
+	if (is_string($asset->file)) {
 		assertType('string', $asset->file);
 	}
 }

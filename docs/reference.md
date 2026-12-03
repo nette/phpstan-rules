@@ -27,8 +27,11 @@ is a pair of extensions sharing `InterfacePropertyTagResolver` (a plain service)
   of a `PropertyFetch` whose var type's class reflections all lack the native property but
   declare (directly or via an implemented/extended interface) a readable `@property` tag -
   returns the union of tag types. Bails when `$scope->hasExpressionType($expr)` is yes, so a
-  narrowed type (e.g. after `if ($x->file !== null)`) wins; also bails when any reflection
-  resolves the property natively. Nullsafe reads are covered automatically.
+  narrowed type wins; also bails when any reflection resolves the property natively. Nullsafe
+  reads are covered automatically. Since PHPStan 2.3 a narrowing by removal (`!== null`,
+  truthiness) starts from the property reflection, skipping this extension, so it yields
+  `*ERROR*`; narrowing by intersection (`is_string()`, `=== null`) still works
+  ([phpstan#15931](https://github.com/phpstan/phpstan/issues/15931)).
 - `InterfacePropertyTagIgnoreExtension` (`IgnoreErrorExtension`) suppresses `property.notFound`
   on `PropertyFetch`/`NullsafePropertyFetch` nodes for which the resolver finds a tag type.
   Writes (virtual `PropertyAssignNode`) are deliberately not suppressed - the tags are read
@@ -51,7 +54,7 @@ delegates to them via `DynamicReturnTypeExtensionRegistry`, then strips `|false`
 
 ### ExpectArrayReturnTypeExtension
 
-`DynamicStaticMethodReturnTypeExtension`. Narrows `Expect::array()` from `Structure|Type`:
+`DynamicStaticMethodReturnTypeExtension`. Narrows `Expect::array()` from `Structure|ArrayType` (`Structure|Type` up to 1.3):
 all values implement `Schema` → `Structure`; no arg / null / empty array / non-Schema values →
 the plain array element, which `Expect::array()` itself is asked for, so it follows the
 installed nette/schema (`Type` up to 1.3, `ArrayType` later); mixed/unknown → declared union.
@@ -60,7 +63,7 @@ installed nette/schema (`Type` up to 1.3, `ArrayType` later); mixed/unknown → 
 
 `DynamicStaticMethodReturnTypeExtension`. Narrows `Expect::type()` to the element a constant
 expression builds, so `Expect::type('int')` is a `NumberType` and `Expect::type('int|string')`
-an `AnyOf`. It asks `Expect::type()` itself instead of reading the expression, so the answer
+an `AnyOf` (since 2.0). It asks `Expect::type()` itself instead of reading the expression, so the answer
 follows the installed nette/schema - up to 1.3 every expression is a plain `Type`, later
 versions have kind-specific subclasses. A non-constant expression, or one the installed
 version refuses, keeps the declared type.
