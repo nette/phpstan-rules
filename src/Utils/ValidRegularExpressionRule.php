@@ -15,7 +15,6 @@ use function in_array, sprintf;
  * Reports invalid regular expression patterns passed to Nette\Utils\Strings
  * methods (match, matchAll, split, replace). Only constant string patterns are
  * checked; for replace() the array keys (pattern => replacement) are checked too.
- *
  * @implements Rule<StaticCall>
  */
 final class ValidRegularExpressionRule implements Rule

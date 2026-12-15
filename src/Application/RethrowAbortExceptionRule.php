@@ -19,7 +19,6 @@ use function is_array, sprintf;
  * would catch it — a broad catch (\Throwable) or catch (\Exception) — swallows it
  * instead of rethrowing. Swallowing AbortException silently breaks redirects.
  * A catch naming AbortException (or a subtype) is a deliberate swallow and is never reported.
- *
  * @implements Rule<TryCatch>
  */
 final class RethrowAbortExceptionRule implements Rule
