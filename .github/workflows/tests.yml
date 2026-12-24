@@ -2,6 +2,9 @@ name: Tests
 
 on: [push, pull_request]
 
+env:
+    COMPOSER_NO_SECURITY_BLOCKING: 1  # PHP 8.1 and 8.2 have only nette/http 3.3, which has an advisory
+
 jobs:
     tests:
         runs-on: ubuntu-latest
