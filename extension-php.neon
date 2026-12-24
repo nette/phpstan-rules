@@ -58,7 +58,6 @@ services:
 			getrusage
 
 			# Operations on a valid file handle (false = handle is invalid/closed — programming error)
-			fstat
 			ftell
 
 			# Date/Time (false = no timezone set; every DateTime always has one)

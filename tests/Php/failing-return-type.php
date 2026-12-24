@@ -93,7 +93,7 @@ function testFileOps(): void
 {
 	$f = fopen('php://memory', 'r+');
 	assert($f !== false);
-	assertType('false', fstat($f) === false);
+	assertType('bool', fstat($f) === false); // some streams do not support it
 	assertType('false', ftell($f) === false);
 }
 
