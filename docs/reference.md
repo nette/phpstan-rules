@@ -184,6 +184,13 @@ to `TypeSpecifier::specifyTypesInCondition()`. Supports `null`, `notNull`, `true
 `truthy`, `falsey`, `same`, `notSame`, `type` (built-in type strings and class/interface names).
 A shipped feature, not test-only.
 
+### Assert::fail() as early-terminating (earlyTerminatingMethodCalls, not a PHP extension)
+
+`Tester\Assert::fail()` is listed in `earlyTerminatingMethodCalls`, so code after it is
+unreachable and narrowing holds (`if ($x === null) Assert::fail(...)` leaves `$x` non-null). It
+can't be native `never`: an `Assert::$onFailure` handler may swallow the failure and continue.
+Consistent with the type-narrowing assertions, which assume the same.
+
 ### Assets family (`MapperTypeResolver` shared service)
 
 `MapperTypeResolver` resolves mapper IDs → mapper class types from a `mapping` config
@@ -200,6 +207,21 @@ A shipped feature, not test-only.
 - `RegistryGetAssetExtension` (`DynamicMethodReturnTypeExtension`) - `Registry::getAsset()`/
   `tryGetAsset()` → specific asset class; parses the qualified reference; `tryGetAsset()` adds
   `|null`. String refs only.
+
+### Database family (`TableRowTypeResolver` shared service)
+
+`TableRowTypeResolver` resolves table names → entity row class types from a `tables` map
+(single `*` wildcard, bare `*` catch-all; class-name `*` → PascalCase of the capture; exact keys
+beat wildcards, wildcards in declaration order; existence via `ReflectionProvider`). Mirrors
+`Nette\Database\DefaultEntityMapping`. Config parameter `nette.database.mapping.tables`.
+
+- `ExplorerTableReturnTypeExtension` - `Explorer::table()` → `Selection<EntityRow>`.
+- `ActiveRowRelatedReturnTypeExtension` - `ActiveRow::related()` → `GroupedSelection<EntityRow>`
+  (handles `table.column`).
+- `ActiveRowRefReturnTypeExtension` - `ActiveRow::ref()` → `?EntityRow` (preserves nullability).
+- `SelectionInsertReturnTypeExtension` - `Selection::insert()` → the concrete `EntityRow`, but
+  only when the argument is a string-keyed array (single row) **and** the row type `T` is a
+  strict subtype of `ActiveRow`. Bare `ActiveRow` keeps the honest union.
 
 ### InjectPropertyExtension
 
