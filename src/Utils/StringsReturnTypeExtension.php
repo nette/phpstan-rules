@@ -162,7 +162,7 @@ class StringsReturnTypeExtension implements DynamicStaticMethodReturnTypeExtensi
 	{
 		$builder = ConstantArrayTypeBuilder::createEmpty();
 		$builder->setOffsetValueType(new ConstantIntegerType(0), $stringType);
-		$builder->setOffsetValueType(new ConstantIntegerType(1), IntegerRangeType::fromInterval(0, null));
+		$builder->setOffsetValueType(new ConstantIntegerType(1), IntegerRangeType::fromInterval(-1, null));
 		return $builder->getArray();
 	}
 

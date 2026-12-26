@@ -49,6 +49,25 @@ assertType('Generator<int, array<string>, mixed, mixed>', Strings::matchAll('sub
 function dynamicPattern(string $s, string $pattern): void
 {
 	assertType('array<string>|null', Strings::match($s, $pattern));
+
+	// match() — captureOffset, an unmatched group has the offset -1
+	assertType('array<array{string, int<-1, max>}>|null', Strings::match($s, $pattern, captureOffset: true));
+	assertType('array<array{string|null, int<-1, max>}>|null', Strings::match($s, $pattern, captureOffset: true, unmatchedAsNull: true));
+
+	// matchAll() — captureOffset
+	assertType('list<array<array{string, int<-1, max>}>>', Strings::matchAll($s, $pattern, captureOffset: true));
+	assertType(
+		'list<array<array{string|null, int<-1, max>}>>',
+		Strings::matchAll($s, $pattern, captureOffset: true, unmatchedAsNull: true),
+	);
+	assertType('array<list<array{string, int<-1, max>}>>', Strings::matchAll($s, $pattern, captureOffset: true, patternOrder: true));
+	assertType(
+		'Generator<int, array<array{string, int<-1, max>}>, mixed, mixed>',
+		Strings::matchAll($s, $pattern, captureOffset: true, lazy: true),
+	);
+
+	// split() — captureOffset
+	assertType('list<array{string, int<-1, max>}>', Strings::split($s, $pattern, captureOffset: true));
 }
 
 
@@ -56,4 +75,4 @@ function dynamicPattern(string $s, string $pattern): void
 assertType('list<string>', Strings::split('subject', '#\s+#'));
 
 // split() — captureOffset
-assertType('list<array{string, int<0, max>}>', Strings::split('subject', '#\s+#', captureOffset: true));
+assertType('list<array{string, int<-1, max>}>', Strings::split('subject', '#\s+#', captureOffset: true));
