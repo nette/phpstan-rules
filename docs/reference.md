@@ -181,8 +181,10 @@ bootstrap files too) it does nothing. Side effect: PHPStan itself no longer sees
 `StaticMethodTypeSpecifyingExtension` + `TypeSpecifierAwareExtension`. Narrows variable types
 after `Tester\Assert` calls by mapping each assertion to an equivalent expression and delegating
 to `TypeSpecifier::specifyTypesInCondition()`. Supports `null`, `notNull`, `true`, `false`,
-`truthy`, `falsey`, `same`, `notSame`, `type` (built-in type strings and class/interface names).
-A shipped feature, not test-only.
+`truthy`, `falsey`, `nan`, `same`, `notSame`, `count` (`array|Countable` with `count() === $n`),
+`hasKey`/`hasNotKey` (`array_key_exists()`), `type` (built-in type strings including `list`,
+class/interface names, a union of constant strings → `||` of the checks, or an object →
+`instanceof` its class). A shipped feature, not test-only.
 
 ### Assets family (`MapperTypeResolver` shared service)
 
@@ -200,6 +202,21 @@ A shipped feature, not test-only.
 - `RegistryGetAssetExtension` (`DynamicMethodReturnTypeExtension`) - `Registry::getAsset()`/
   `tryGetAsset()` → specific asset class; parses the qualified reference; `tryGetAsset()` adds
   `|null`. String refs only.
+
+### Database family (`TableRowTypeResolver` shared service)
+
+`TableRowTypeResolver` resolves table names → entity row class types from a `tables` map
+(single `*` wildcard, bare `*` catch-all; class-name `*` → PascalCase of the capture; exact keys
+beat wildcards, wildcards in declaration order; existence via `ReflectionProvider`). Mirrors
+`Nette\Database\DefaultEntityMapping`. Config parameter `nette.database.mapping.tables`.
+
+- `ExplorerTableReturnTypeExtension` - `Explorer::table()` → `Selection<EntityRow>`.
+- `ActiveRowRelatedReturnTypeExtension` - `ActiveRow::related()` → `GroupedSelection<EntityRow>`
+  (handles `table.column`).
+- `ActiveRowRefReturnTypeExtension` - `ActiveRow::ref()` → `?EntityRow` (preserves nullability).
+- `SelectionInsertReturnTypeExtension` - `Selection::insert()` → the concrete `EntityRow`, but
+  only when the argument is a string-keyed array (single row) **and** the row type `T` is a
+  strict subtype of `ActiveRow`. Bare `ActiveRow` keeps the honest union.
 
 ### InjectPropertyExtension
 
