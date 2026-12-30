@@ -196,6 +196,25 @@ unreachable and narrowing holds (`if ($x === null) Assert::fail(...)` leaves `$x
 can't be native `never`: an `Assert::$onFailure` handler may swallow the failure and continue.
 Consistent with the type-narrowing assertions, which assume the same.
 
+### TestCaseMethodRule
+
+`Rule<InClassMethodNode>`. Reports test methods of `Tester\TestCase` that Tester would refuse to run.
+Identifiers `nette.tester.*`:
+
+- `methodNotPublic` - the test method is not public
+- `dataProviderMissing` - required parameters, but no data provider
+- `dataProviderNotFound`, `dataProviderPrivate` - the provider method does not exist or is private
+  (Tester calls it from the scope of `TestCase`)
+- `dataProviderFileNotFound` - the provider file does not exist
+- `dataProviderInvalid` - empty provider, a query without a file, or a method of `TestCase` itself
+- `throwsInvalid` - `#[Throws]` refers to an unknown class, a class that is not `Throwable` or an
+  unknown `E_*` constant
+
+It mirrors `TestCase::resolveTestMeta()`: `#[DataProvider]` takes precedence over `@dataProvider`, and
+the attributes are ignored when nette/tester does not have them (< 2.7). An abstract class is not
+checked for missing provider methods and files, because a subclass may supply them (files are looked
+up next to the runtime class). With `__call()` any provider method may exist.
+
 ### Assets family (`MapperTypeResolver` shared service)
 
 `MapperTypeResolver` resolves mapper IDs → mapper class types from a `mapping` config
