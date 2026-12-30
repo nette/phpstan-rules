@@ -145,6 +145,12 @@ services:
 	-
 		create: Nette\PHPStan\Tester\AssertTypeNarrowingExtension
 		tags: [phpstan.typeSpecifier.staticMethodTypeSpecifyingExtension]
+	-
+		create: Nette\PHPStan\Tester\AssertExceptionReturnTypeExtension
+		tags: [phpstan.broker.dynamicStaticMethodReturnTypeExtension]
+	-
+		create: Nette\PHPStan\Tester\AssertWithClosureThisExtension
+		tags: [phpstan.staticMethodParameterClosureThisExtension]
 
 	# nette/utils
 	-

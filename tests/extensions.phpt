@@ -61,6 +61,11 @@ TypeAssert::assertTypes(__DIR__ . '/Schema/expect-type-return-type.php');
 TypeAssert::assertTypes(__DIR__ . '/Tester/assert-type-narrowing.php');
 TypeAssert::assertTypes(__DIR__ . '/Tester/assert-in-function.php');
 TypeAssert::assertTypes(__DIR__ . '/Tester/assert-type-with-custom-class.php');
+TypeAssert::assertTypes(__DIR__ . '/Tester/assert-exception-return-type.php');
+TypeAssert::assertTypes(__DIR__ . '/Tester/assert-with.php');
+TypeAssert::assertErrors(__DIR__ . '/Tester/assert-with-private-access.php', [
+	'property.private on line 33',
+]);
 
 // Utils
 TypeAssert::assertTypes(__DIR__ . '/Utils/false-to-null-return-type.php');

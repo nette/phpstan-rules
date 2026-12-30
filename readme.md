@@ -89,7 +89,7 @@ parameters:
 
 **Subject narrowing after match** — inside `if (Strings::match($s, '#\d+#'))` the subject `$s` is narrowed (e.g. to `non-empty-string`) based on the pattern.
 
-**Assert type narrowing** — PHPStan understands type guarantees after `Tester\Assert` calls like `notNull()`, `type()`, `true()`, `count()`, `hasKey()`, etc. Code after `Assert::fail()` is treated as unreachable.
+**Assert type narrowing** — PHPStan understands type guarantees after `Tester\Assert` calls like `notNull()`, `type()`, `true()`, `count()`, `hasKey()`, etc. Code after `Assert::fail()` is treated as unreachable. `Assert::exception()` and `throws()` return the expected exception without `null`, and `$this` in the closure passed to `Assert::with()` is the given object, including its private members.
 
 **False positive suppression** — silences known PHPStan false positives in Nette patterns (arrow functions passed as `void` callbacks, runtime type validation closures, callbacks assigned to Form event-handler properties like `$onSuccess`, `$onClick`).
 

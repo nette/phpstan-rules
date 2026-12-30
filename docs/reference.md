@@ -189,6 +189,20 @@ the content of a property or a call result even after the object changes, so a s
 be reported as always false and `hasNotKey()` after `hasKey()` would give `*NEVER*`. A shipped
 feature, not test-only.
 
+### AssertExceptionReturnTypeExtension
+
+`DynamicStaticMethodReturnTypeExtension`. `Assert::exception()` and `Assert::throws()` fail unless
+an exception of the given class is thrown, so `null` is removed from the return type (the same
+assumption as in `Assert::fail()` below). The type is also intersected with the class from the
+argument, because older nette/tester versions do not declare the return type as generic.
+
+### AssertWithClosureThisExtension
+
+`StaticMethodParameterClosureThisExtension`. The closure passed to `Assert::with()` has `$this` of the
+type of the given object, so its private and protected members are accessible. A class-string binds
+the closure statically, so `$this` is left alone. The arguments are not normalized here, the object
+is looked up by name or position.
+
 ### Assert::fail() as early-terminating (earlyTerminatingMethodCalls, not a PHP extension)
 
 `Tester\Assert::fail()` is listed in `earlyTerminatingMethodCalls`, so code after it is
