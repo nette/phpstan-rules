@@ -91,6 +91,8 @@ parameters:
 
 **Assert type narrowing** — PHPStan understands type guarantees after `Tester\Assert` calls like `notNull()`, `type()`, `true()`, `count()`, `hasKey()`, etc. Code after `Assert::fail()` is treated as unreachable.
 
+**Test case validation** — reports test methods of `Tester\TestCase` that would fail before they even run: a missing or private data provider, a missing data provider file, required parameters without a data provider, a test method that is not public, or an invalid `#[Throws]` attribute.
+
 **False positive suppression** — silences known PHPStan false positives in Nette patterns (arrow functions passed as `void` callbacks, runtime type validation closures, callbacks assigned to Form event-handler properties like `$onSuccess`, `$onClick`).
 
 **Old class names** — the deprecated names Nette keeps as aliases (e.g. `Nette\DI\Statement` for `Nette\DI\Definitions\Statement`) are understood as the classes they stand for, so code still using them is analysed without false errors such as a missing constructor.

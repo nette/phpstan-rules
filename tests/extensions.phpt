@@ -61,6 +61,32 @@ TypeAssert::assertTypes(__DIR__ . '/Schema/expect-type-return-type.php');
 TypeAssert::assertTypes(__DIR__ . '/Tester/assert-type-narrowing.php');
 TypeAssert::assertTypes(__DIR__ . '/Tester/assert-in-function.php');
 TypeAssert::assertTypes(__DIR__ . '/Tester/assert-type-with-custom-class.php');
+TypeAssert::assertErrors(__DIR__ . '/Tester/test-case-method.php', [
+	'method.unused on line 16',
+	'nette.tester.methodNotPublic on line 16',
+	'nette.tester.dataProviderMissing on line 21',
+	'nette.tester.methodNotPublic on line 56',
+	'nette.tester.dataProviderNotFound on line 64',
+	'nette.tester.dataProviderPrivate on line 72',
+	'nette.tester.dataProviderInvalid on line 80',
+	'nette.tester.dataProviderFileNotFound on line 88',
+	'nette.tester.dataProviderFileNotFound on line 96',
+	'nette.tester.dataProviderInvalid on line 104',
+	'nette.tester.dataProviderMissing on line 109',
+	'method.unused on line 140',
+	'nette.tester.dataProviderMissing on line 195',
+	'nette.tester.dataProviderNotFound on line 223',
+]);
+TypeAssert::assertErrors(__DIR__ . '/Tester/test-case-attributes.php', [
+	'nette.tester.dataProviderNotFound on line 17',
+	'nette.tester.dataProviderInvalid on line 23',
+	'nette.tester.dataProviderFileNotFound on line 29',
+	'nette.tester.dataProviderNotFound on line 38',
+	'nette.tester.throwsInvalid on line 44',
+	'class.notFound on line 44',
+	'nette.tester.throwsInvalid on line 50',
+	'nette.tester.throwsInvalid on line 56',
+]);
 
 // Utils
 TypeAssert::assertTypes(__DIR__ . '/Utils/false-to-null-return-type.php');

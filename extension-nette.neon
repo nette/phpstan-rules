@@ -145,6 +145,9 @@ services:
 	-
 		create: Nette\PHPStan\Tester\AssertTypeNarrowingExtension
 		tags: [phpstan.typeSpecifier.staticMethodTypeSpecifyingExtension]
+	-
+		create: Nette\PHPStan\Tester\TestCaseMethodRule
+		tags: [phpstan.rules.rule]
 
 	# nette/utils
 	-
